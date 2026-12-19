@@ -82,6 +82,8 @@ Other commands send data only when the author runs them, among them:
 [The commands](https://github.com/BasileChretien/manuscript-guard/blob/main/docs/commands.md)
 says what each command sends.
 
+[PRIVACY.md](https://github.com/BasileChretien/manuscript-guard-skills/blob/main/PRIVACY.md) is the edition's privacy policy.
+
 ## Licence
 
 MIT, as `LICENSE` says. Alpha: the skills and the package change with each release.
