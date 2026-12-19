@@ -1,7 +1,7 @@
 {
   "name": "manuscript-guard-skills",
   "description": "Make every number in a scientific manuscript traceable to its source. The skills of manuscript-guard, without its hooks: setting up a paper project, drafting, literature verification, figure review, journal compliance, review panels, a co-author's check of what no gate can ask, the Word round trip and the response to reviewers. Needs the manuscript-guard Python package. For the hooks too, install the full plugin from github.com/BasileChretien/manuscript-guard in place of this one.",
-  "version": "0.2.562",
+  "version": "0.2.563",
   "author": {
     "name": "Basile Chrétien"
   },
