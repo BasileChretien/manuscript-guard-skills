@@ -64,8 +64,8 @@ and non-integers are compared to 10 decimal places. `3.84` in the paper is found
 `3.843972469205093` in a log only as a rounding, and `36.4%` for `0.364` only as a
 percentage, each listed apart and not counted. Point it at formatted output where it exists.
 
-**Include every source of quoted values.** Literature values, numbers from a collaborator's
-analysis, figures taken from a protocol: anything not in `--against` comes back unmatched.
+**Include every source of quoted values, and no copy or older version of the paper.** A value
+not in `--against` comes back unmatched; a copy, or your own report on it, backs its numbers.
 
 **It reads `.json .csv .tsv .txt .yaml .yml .md`.** Anything else, such as `.xlsx`, `.rds`,
 `.log` or `.html`, is listed in the report under `Outputs not read as given`, and so is a
@@ -145,8 +145,8 @@ in a single number, and the audit exits 2 when nothing given could be read at al
 `--lookup`. Ask the author for the data custodian's minimum and pass it as
 `--minimum-cell-count N`; without it a count held back is taken to hide every count from 1
 to its bound.
-`--json` gives the report for a script, and on exit 2 an object whose `ok` is false, with
-the reason.
+`--json` gives the report for a script, and on exit 2 the reason, in `error` or beside the
+report.
 
 G6 and G14 read the words as `check` does, a .docx through the conversion `init --from`
 makes (skipped with a note without pandoc); ask the author which English the paper is in
