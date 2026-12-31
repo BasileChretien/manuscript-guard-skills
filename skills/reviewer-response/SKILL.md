@@ -60,20 +60,33 @@ each document as the submission folder writes it. A round cannot be seeded from 
 If revising has already started, the baseline has to come from the version that was sent.
 Ask the author which commit that was, check it out somewhere (a `git worktree` works), and
 open the round from that folder. It needs its `results/` and `literature/` as they were: where
-they are not in version control, ask the author for them, since a folder that cannot fill
-the text's bindings is refused:
+they are not in version control, ask the author for them, since a folder that lacks a value
+the text prints is refused, and one that lacks a table or a figure is not:
 
 ```bash
 manuscript-guard respond --open --sent ../paper-as-sent
 ```
+
+Where nobody has that version, ask for the file the journal received, a Word document or the
+`.tex` with the files it inputs, and open the round from it; repeat `--sent` for a supplement
+sent as a file of its own:
+
+```bash
+manuscript-guard respond --open --sent "../As sent.docx"
+```
+
+Claims are then held to what that file prints. Quote new words (`kind: text`): that a file of
+the manuscript changed cannot be checked there. Where a claim is `quoted-text-unsure`, show the
+author the two sentences. If theirs is new they sign it themselves, with the command the hint
+gives; never sign for them, and take the claim out where it is not.
 
 For a round already open that has no copy, as one an older version opened, or a copy of text
 already revised, run `respond --sent ../paper-as-sent` without `--open`. It takes the folder
 only if every manuscript file and paragraph there is the one the round records, and leaves
 your points as they are. Where it refuses, it has written nothing, and says what to do. Where
 that is because the round itself was opened on the revised text, set the round's points aside,
-have the author delete the round, and open it again with `--open --sent`. Tell the author what
-you did.
+have the author delete the round, and open it again with `--open --sent`, and the `--from` it
+had. Tell the author what you did.
 
 `received_on` is set to the day the round was opened. Correct it to the date of the
 decision letter.
@@ -108,8 +121,15 @@ manuscript-guard respond --letter decision-letter.pdf --json
 
 It writes nothing. It gives each point with the reviewer's own words, the lines it left out and
 why, and `doubts` where the letter could be divided otherwise. Settle those with the author, and
-read what was left out: an editor may ask for something there. Then replace the placeholder
-reviewer in the round file by hand:
+read what was left out: an editor may ask for something there. To part or join points, move
+text from one of the JSON's `pieces` to another and change none of it. Then put them in the round:
+
+```bash
+manuscript-guard respond --divided divided.json --letter decision-letter.pdf
+```
+
+It refuses a line of the letter lost or reworded, and leaves a point that is there with its
+answer. The round file then reads so, and can be written by hand too:
 
 ```yaml
 reviewers:
@@ -168,6 +188,9 @@ sentence as the paper prints it and, where the response says where, the section:
             section: Abstract                # as its heading names it
 ```
 
+`respond --point 1.1 --reads "some of the new words"` writes that entry from the text, and
+`--response "..."` the answer; the rest of the file stays as it is.
+
 **Numbers in a reply are held to the results.** `response` and `rebutted` are printed in the
 letter word for word, so G2 reads them as it reads the paper: bind a result with
 `{{results.<key>}}` or `{{lit.<key>}}`, which the letter fills in, and do not type it. A
@@ -212,17 +235,18 @@ manuscript-guard respond --submission    # the same findings, as failures
 | `point-unanswered` | the response is blank; a `rebutted` alone does not count |
 | `response-claims-nothing` | a response with neither `changed` nor `rebutted` |
 | `claimed-change-did-not-happen` | the named file still reads as it did when it was sent, or the key or path does not exist |
-| `claimed-change-unchecked` | the round has no copy of that file, so nobody can tell: give it with `respond --sent <folder>` (step 1). A warning that does not block |
+| `claimed-change-unchecked` | the round has no copy of that file, so nobody can tell: give it with `respond --sent <folder>` (step 1); or it was opened from the document sent, and new words are to be quoted. A warning that does not block |
 | `submitted-copy-altered` | the copy of what was sent, or the round's record of it, was edited or lost: put it back from version control, or `respond --sent <folder>` |
 | `claimed-change-missed-the-point` | the paragraph the reviewer commented on is unchanged, though the response says the manuscript was revised. It is found by its text, so moving it or adding paragraphs above it does not count as revising it |
 | `anchor-unrecorded` | the point names a paragraph (`where`) the round's baseline does not hold, which only a round written by hand or by an older version has. Check the paragraph yourself, then delete `where` |
 | `quoted-text-absent` | a `text` entry quotes what the manuscript does not now read |
 | `quoted-text-not-new` | the manuscript the journal received already read the quote, so nothing changed |
+| `quoted-text-unsure` | the round was opened from a file, and it has the quote but for what print can move, such as a citation's number, or within a longer sentence: an author says whether it is new, and signs |
 | `quoted-text-elsewhere` | the quote is in the manuscript, and not in the section named |
 | `quoted-text-in-part` | the quote is less than a whole sentence, heading or table cell: the hint gives the whole |
 | `response-placeholder` | an `[AUTHOR: ...]` marker, or the template's text in a `comment` |
 | `response-artefact` | a model's markup or a placeholder (`TODO`, `[insert ...]`) in a reply |
-| `response-leak` | the tool's name, a gate with its finding code, or a place in the source files (`main.md:120`), none of which the journal should read |
+| `response-leak` | the tool's name, a gate with its finding code, or a place in the source files (`main.md:120`), or a binding the letter prints as typed (`{{figure.forest}}`; name it with `{{ref.figure.forest}}`), none of which the journal should read |
 | `reply-unbound-number` | G2: a result typed into `response` or `rebutted`; bind it |
 
 All of these warn during the revision and fail at submission, but `claimed-change-unchecked`,
